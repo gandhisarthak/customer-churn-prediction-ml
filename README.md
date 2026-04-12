@@ -76,7 +76,8 @@ This project demonstrates how machine learning can be applied to solve real-worl
 ---
 
 ## 📎 Future Improvements
-- Hyperparameter tuning
-- Deployment using Streamlit
-- Advanced models (XGBoost, Gradient Boosting)
 
+- Implement hyperparameter tuning to further improve model performance  
+- Integrate advanced models such as XGBoost and Gradient Boosting  
+- Enhance UI/UX of the Streamlit application  
+- Deploy the application on cloud platforms (Streamlit Cloud / AWS / Render)
