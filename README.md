@@ -1,5 +1,4 @@
-# 📊 Customer Churn Prediction (End-to-End Data Science Project)
-
+# 📊 Customer Churn Prediction Web App using Machine Learning
 ## 🚀 Project Overview
 Customer churn is a critical business problem affecting revenue and growth.  
 This project aims to predict customer churn using machine learning models and uncover key factors influencing customer retention.
@@ -48,6 +47,11 @@ Two models were implemented:
 - Confusion Matrix analysis
 - Random Forest outperformed Logistic Regression
 
+## 🚀 Live Demo (Local)
+
+Run the app using:
+
+streamlit run app.py
 ---
 
 ## 🔑 Key Insights
@@ -75,3 +79,4 @@ This project demonstrates how machine learning can be applied to solve real-worl
 - Hyperparameter tuning
 - Deployment using Streamlit
 - Advanced models (XGBoost, Gradient Boosting)
+
