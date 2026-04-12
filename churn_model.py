@@ -1,44 +1,40 @@
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 
-# =========================
-# 1. Load Dataset
-# =========================
+# LOAD DATA
 df = pd.read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")
 
 
-# =========================
-# 2. Data Cleaning
-# =========================
-
-# Convert TotalCharges to numeric
+# DATA CLEANING
 df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
-
-# Drop missing values
 df = df.dropna()
 
-# Convert target variable (Churn)
 df["Churn"] = df["Churn"].map({"Yes": 1, "No": 0})
-
-# Drop unnecessary column
 df = df.drop("customerID", axis=1)
 
 
-# =========================
-# 3. Feature Engineering
-# =========================
+#  EDA
+print("Churn Distribution:\n", df["Churn"].value_counts())
 
-# Convert categorical variables to numeric
+sns.countplot(x="Churn", data=df)
+plt.title("Churn Distribution")
+plt.show()
+
+
+#  FEATURE ENGINEERING
 df = pd.get_dummies(df, drop_first=True)
 
 
-# =========================
-# 4. Split Data
-# =========================
-
+#SPLIT DATA
 X = df.drop("Churn", axis=1)
 y = df["Churn"]
 
@@ -47,32 +43,55 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 
-# =========================
-# 5. Train Model
-# =========================
+# MODEL 1: LOGISTIC REGRESSION
+lr_model = LogisticRegression(max_iter=1000, class_weight="balanced")
+lr_model.fit(X_train, y_train)
 
-model = LogisticRegression(max_iter=1000, class_weight="balanced")
-model.fit(X_train, y_train)
+y_pred_lr = lr_model.predict(X_test)
 
-
-# =========================
-# 6. Default Predictions (Threshold = 0.5)
-# =========================
-
-y_pred = model.predict(X_test)
-
-print("=== Default Model (Threshold = 0.5) ===")
-print("Accuracy:", accuracy_score(y_test, y_pred))
-print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
-print("\nClassification Report:\n", classification_report(y_test, y_pred))
+print("\n=== Logistic Regression ===")
+print("Accuracy:", accuracy_score(y_test, y_pred_lr))
+print(classification_report(y_test, y_pred_lr))
 
 
-# =========================
-# 7. Improved Model (Threshold = 0.6)
-# =========================
+# MODEL 2: RANDOM FOREST
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(X_train, y_train)
 
-y_prob = model.predict_proba(X_test)[:, 1]
-y_pred_custom = (y_prob > 0.6).astype(int)
+y_pred_rf = rf_model.predict(X_test)
 
-print("\n=== Improved Model (Threshold = 0.6) ===")
-print("\nClassification Report:\n", classification_report(y_test, y_pred_custom))
+print("\n=== Random Forest ===")
+print("Accuracy:", accuracy_score(y_test, y_pred_rf))
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred_rf))
+print("\nClassification Report:\n", classification_report(y_test, y_pred_rf))
+
+
+#FEATURE IMPORTANCE
+importances = pd.Series(rf_model.feature_importances_, index=X.columns)
+top_features = importances.sort_values(ascending=False).head(10)
+
+plt.figure(figsize=(10,5))
+top_features.plot(kind='bar')
+plt.title("Top Features Influencing Churn")
+plt.show()
+
+
+# BUSINESS INSIGHTS
+print("\nTop Factors Influencing Churn:")
+print(top_features)
+
+
+# BUSINESS INSIGHTS
+print("\n=== Business Insights ===")
+
+print("""
+1. Customers with shorter tenure are more likely to churn.
+
+2. Customers with monthly contracts show higher churn compared to long-term contracts.
+
+3. Higher monthly charges are associated with increased churn probability.
+
+4. Certain services (like fiber optic internet) show higher churn rates.
+
+5. Long-term customers are more stable and less likely to leave.
+""")
