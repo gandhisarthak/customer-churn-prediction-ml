@@ -1,83 +1,99 @@
-# 📊 Customer Churn Prediction Web App using Machine Learning
-## 🚀 Project Overview
-Customer churn is a critical business problem affecting revenue and growth.  
-This project aims to predict customer churn using machine learning models and uncover key factors influencing customer retention.
+# Customer Churn Prediction Web App using Machine Learning
+
+## 📌 Overview
+This project focuses on predicting customer churn using machine learning techniques and deploying the model as an interactive web application using Streamlit. The goal is to identify customers at risk of leaving and provide actionable business insights.
 
 ---
 
 ## 🎯 Objective
-- Predict whether a customer will churn or not
-- Identify key drivers of churn
-- Provide actionable business insights to reduce customer loss
+- Predict whether a customer will churn
+- Identify key factors influencing churn
+- Enable data-driven customer retention strategies
 
 ---
 
-## 🛠️ Tools & Technologies
+## 🛠️ Tech Stack
 - Python (Pandas, NumPy)
-- Data Visualization (Matplotlib, Seaborn)
-- Machine Learning (Scikit-learn)
-- Models: Logistic Regression, Random Forest
+- Machine Learning (Logistic Regression, Random Forest)
+- Data Visualization (Matplotlib)
+- Deployment (Streamlit)
+- Scikit-learn
 
 ---
 
-## 🔍 Data Processing
-- Converted data types and handled missing values
-- Encoded categorical variables using one-hot encoding
-- Prepared dataset for machine learning
+## ⚙️ Methodology
+
+### 1. Data Preprocessing
+- Handled missing values
+- Selected key numerical features (tenure, MonthlyCharges, TotalCharges)
+- Converted target variable into binary format
+
+### 2. Model Training
+- Trained Logistic Regression and Random Forest models
+- Evaluated performance using accuracy, precision, recall, and F1-score
+
+### 3. Model Selection
+- Random Forest selected as final model based on better overall performance
+
+### 4. Deployment
+- Built an interactive web app using Streamlit
+- Enabled real-time churn prediction
 
 ---
 
-## 📈 Exploratory Data Analysis (EDA)
-- Analyzed churn distribution
-- Identified patterns in tenure, contract type, and charges
-- Visualized relationships between features and churn
+## 📊 Model Performance
+
+### 🔹 Logistic Regression
+- Accuracy: 72.5%
+- Strong recall (75%) for identifying churn customers
+
+### 🔹 Random Forest (Final Model)
+- Accuracy: 75.7%
+- Better balance between precision and recall
 
 ---
 
-## 🤖 Model Building
-Two models were implemented:
+## 📈 Key Findings
 
-- Logistic Regression (baseline model)
-- Random Forest (advanced model)
+- Dataset contains ~26% churned customers (class imbalance)
+- Random Forest performs better than Logistic Regression
+- Pricing and customer lifecycle are major churn drivers
 
 ---
 
-## 📊 Model Evaluation
-- Accuracy, Precision, Recall, F1-score
-- Confusion Matrix analysis
-- Random Forest outperformed Logistic Regression
+## 🔍 Feature Importance
 
-## 🚀 Live Demo (Local)
+Top factors influencing churn:
 
-Run the app using:
+1. Monthly Charges (39.7%)
+2. Total Charges (38.8%)
+3. Tenure (21.4%)
 
+---
+
+## 💼 Business Insights
+
+- High monthly charges increase churn risk  
+- New customers (low tenure) are more likely to churn  
+- Long-term customers are more stable and loyal  
+- High-value customers are at risk, leading to potential revenue loss  
+- Early intervention and personalized offers can improve retention  
+
+---
+
+## 🎯 Business Impact
+
+This project enables:
+
+- Identification of high-risk customers  
+- Improved customer retention strategies  
+- Reduction in revenue loss  
+- Data-driven decision making  
+
+---
+
+## 🚀 How to Run
+
+```bash
+pip install -r requirements.txt
 streamlit run app.py
----
-
-## 🔑 Key Insights
-- Customers with shorter tenure are more likely to churn
-- Monthly contract customers have higher churn risk
-- Higher monthly charges increase churn probability
-- Long-term customers show strong retention
-
----
-
-## 💼 Business Impact
-This model can help companies:
-- Identify high-risk customers early
-- Improve retention strategies
-- Optimize pricing and contract offerings
-
----
-
-## 📌 Conclusion
-This project demonstrates how machine learning can be applied to solve real-world business problems and support data-driven decision-making.
-
----
-
-## 📎 Future Improvements
-
-- Implement hyperparameter tuning to further improve model performance  
-- Integrate advanced models such as XGBoost and Gradient Boosting  
-- Enhance UI/UX of the Streamlit application  
-- Deploy the application on cloud platforms (Streamlit Cloud / AWS / Render)

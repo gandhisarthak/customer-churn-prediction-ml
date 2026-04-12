@@ -81,19 +81,5 @@ print("\nTop Factors Influencing Churn:")
 print(top_features)
 
 
-# BUSINESS INSIGHTS
-print("\n=== Business Insights ===")
 
-print("""
-1. Customers with shorter tenure are more likely to churn.
 
-2. Customers with monthly contracts show higher churn compared to long-term contracts.
-
-3. Higher monthly charges are associated with increased churn probability.
-
-4. Certain services (like fiber optic internet) show higher churn rates.
-
-5. Long-term customers are more stable and less likely to leave.
-""")
-
-pickle.dump(lr_model, open("model.pkl", "wb"))
